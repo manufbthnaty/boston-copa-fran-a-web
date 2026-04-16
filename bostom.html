@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copa do Mundo 2026 | Boston e França</title>
+  <style>
+    :root{
+      --bg-1:#04060b;
+      --bg-2:#0a1020;
+      --bg-3:#121c33;
+      --glass:rgba(255,255,255,0.08);
+      --glass-strong:rgba(255,255,255,0.12);
+      --border:rgba(255,255,255,0.18);
+      --text:#ffffff;
+      --muted:rgba(255,255,255,0.78);
+      --soft:rgba(255,255,255,0.55);
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+      --radius:28px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,0.10), transparent 18%),
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.06), transparent 20%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08), transparent 18%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      min-height:100vh;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    body::before,
+    body::after{
+      content:"";
+      position:fixed;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      filter:blur(90px);
+      z-index:-1;
+      opacity:.20;
+      pointer-events:none;
+    }
+
+    body::before{
+      top:-80px;
+      left:-80px;
+      background:rgba(255,255,255,0.28);
+    }
+
+    body::after{
+      right:-100px;
+      bottom:-100px;
+      background:rgba(180,210,255,0.18);
+    }
+
+    .container{
+      width:min(1180px, calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    .glass{
+      background:var(--glass);
+      border:1px solid var(--border);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);
+    }
+
+    nav{
+      width:min(1180px, calc(100% - 32px));
+      margin:18px auto 0;
+      padding:16px 22px;
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      position:sticky;
+      top:14px;
+      z-index:50;
+      animation:fadeDown 1s ease;
+    }
+
+    .brand{
+      font-size:1.1rem;
+      font-weight:800;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      text-shadow:0 0 18px rgba(255,255,255,0.16);
+      white-space:nowrap;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      text-decoration:none;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.12);
+      transition:.35s ease;
+      font-size:.95rem;
+    }
+
+    .nav-links a:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,0.14);
+      box-shadow:0 0 24px rgba(255,255,255,0.08);
+    }
+
+    .hero{
+      margin:28px auto 24px;
+      padding:28px;
+      border-radius:36px;
+      display:grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap:24px;
+      align-items:stretch;
+      animation:fadeUp 1.1s ease;
+    }
+
+    .hero-left{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:12px 4px 12px 6px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      width:max-content;
+      padding:10px 16px;
+      border-radius:999px;
+      margin-bottom:18px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      color:var(--muted);
+      font-size:.92rem;
+      animation:fade 1.4s ease;
+    }
+
+    .hero h1{
+      font-size:clamp(2.4rem, 5vw, 4.9rem);
+      line-height:0.98;
+      margin-bottom:18px;
+      text-shadow:0 0 22px rgba(255,255,255,0.13);
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:1.05rem;
+      line-height:1.8;
+      max-width:650px;
+      margin-bottom:26px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      text-decoration:none;
+      color:var(--text);
+      padding:14px 22px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.15);
+      background:rgba(255,255,255,0.08);
+      transition:.35s ease;
+      font-weight:600;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px) scale(1.02);
+      background:rgba(255,255,255,0.14);
+    }
+
+    .hero-right {
+  position: relative;
+  min-height: 460px;
+  border-radius: 0; 
+  overflow: hidden;
+
+  background: none; 
+  border: none; 
+}
+
+    .hero-right::before {
+  display: none;
+}
+
+    .hero-stadium{
+      position:absolute;
+      inset:auto 0 0 0;
+      height:58%;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(90,140,210,0.30), transparent 45%),
+        linear-gradient(180deg, transparent, rgba(255,255,255,0.08));
+      clip-path:ellipse(75% 70% at 50% 100%);
+    }
+
+    .hero-lines {
+  display: none;
+}
+
+    .hero-lines::before,
+    .hero-lines::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      border:2px solid rgba(255,255,255,0.14);
+      border-radius:50%;
+    }
+
+    .hero-lines::before{
+      inset:18% 14%;
+    }
+
+    .hero-lines::after{
+      width:120px;
+      height:120px;
+      top:28%;
+      left:50%;
+    }
+
+    .score-card {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+
+  width: auto;
+  height: auto;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+
+  padding: 0 !important;
+}
+
+    .score-card small{
+      color:var(--soft);
+      display:block;
+      margin-bottom:8px;
+      letter-spacing:.4px;
+    }
+
+    .score-card h3{
+      font-size:1.1rem;
+      margin-bottom:8px;
+    }
+
+    .score-card p{
+      font-size:.94rem;
+      line-height:1.6;
+      color:var(--muted);
+    }
+
+    .floating-badge{
+      position:absolute;
+      left:24px;
+      bottom:22px;
+      padding:14px 18px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.11);
+      border:1px solid rgba(255,255,255,0.16);
+      backdrop-filter:blur(14px);
+      max-width:260px;
+    }
+
+    .floating-badge strong{
+      display:block;
+      margin-bottom:6px;
+      font-size:1rem;
+    }
+
+    .floating-badge span{
+      color:var(--muted);
+      font-size:.93rem;
+      line-height:1.55;
+    }
+
+    section{
+      margin:22px auto;
+      padding:28px;
+      border-radius:32px;
+      animation:fadeUp 1s ease;
+    }
+
+    .section-top{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    section h2{
+      font-size:clamp(1.7rem, 3vw, 2.5rem);
+      text-shadow:0 0 18px rgba(255,255,255,0.10);
+    }
+
+    .section-tag{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.12);
+      color:var(--soft);
+      font-size:.9rem;
+    }
+
+    .lead{
+      color:var(--muted);
+      line-height:1.85;
+      font-size:1rem;
+      margin-bottom:22px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .card{
+      padding:22px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.14);
+      transition:.35s ease;
+      min-height:170px;
+    }
+
+    .card:hover,
+    .image-box:hover,
+    .info-panel:hover{
+      transform:translateY(-6px);
+      background:rgba(255,255,255,0.11);
+      box-shadow:0 16px 34px rgba(0,0,0,0.22);
+    }
+
+    .card .icon{
+      font-size:2rem;
+      margin-bottom:12px;
+      display:block;
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      font-size:1.08rem;
+    }
+
+    .card p,
+    .info-panel p{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:.96rem;
+    }
+
+    .image-box,
+    .info-panel{
+      min-height:260px;
+      border-radius:26px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.06);
+      position:relative;
+      overflow:hidden;
+      transition:.35s ease;
+    }
+
+    .image-box.placeholder{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.07)),
+        linear-gradient(135deg, #0e172d, #111d35);
+    }
+
+    .image-box.placeholder::before{
+      content:"";
+      position:absolute;
+      inset:14px;
+      border-radius:20px;
+      border:1px dashed rgba(255,255,255,0.18);
+    }
+
+    .image-content{
+      position:relative;
+      z-index:1;
+      max-width:320px;
+    }
+
+    .image-content .mini{
+      width:74px;
+      height:74px;
+      margin:0 auto 16px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.16);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.8rem;
+      box-shadow:var(--shadow);
+    }
+
+    .image-content h3{
+      font-size:1.15rem;
+      margin-bottom:10px;
+    }
+
+    .image-content p{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:.95rem;
+    }
+
+    .label{
+      position:absolute;
+      left:16px;
+      bottom:16px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.09);
+      border:1px solid rgba(255,255,255,0.14);
+      color:#fff;
+      backdrop-filter:blur(12px);
+      z-index:2;
+      font-size:.9rem;
+    }
+
+    .timeline{
+      display:grid;
+      gap:16px;
+      margin-top:10px;
+    }
+
+    .timeline-item{
+      display:grid;
+      grid-template-columns:86px 1fr;
+      gap:16px;
+      padding:18px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.14);
+      transition:.35s ease;
+    }
+
+    .timeline-item:hover{
+      transform:translateX(6px);
+      background:rgba(255,255,255,0.10);
+    }
+
+    .year{
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      font-size:1rem;
+      min-height:72px;
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.15);
+    }
+
+    .timeline-item h3{
+      margin-bottom:8px;
+      font-size:1.05rem;
+    }
+
+    .timeline-item p{
+      color:var(--muted);
+      line-height:1.7;
+      font-size:.95rem;
+    }
+
+    .quote{
+      margin-top:18px;
+      padding:22px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.14);
+      color:var(--muted);
+      line-height:1.8;
+      font-size:1rem;
+    }
+
+    footer{
+      margin:24px auto 28px;
+      padding:18px 22px;
+      border-radius:24px;
+      text-align:center;
+      color:var(--soft);
+      font-size:.95rem;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-18px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fade{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+
+    @media (max-width: 980px){
+      .hero,
+      .grid-2,
+      .grid-3{
+        grid-template-columns:1fr;
+      }
+
+      nav{
+        border-radius:28px;
+      }
+
+      .brand{
+        width:100%;
+        text-align:center;
+      }
+
+      .nav-links{
+        width:100%;
+        justify-content:center;
+      }
+
+      .hero-right{
+        min-height:380px;
+      }
+    }
+
+    @media (max-width: 640px){
+      .hero,
+      section{
+        padding:20px;
+      }
+
+      .hero h1{
+        font-size:2.3rem;
+      }
+
+      .timeline-item{
+        grid-template-columns:1fr;
+      }
+
+      .year{
+        min-height:56px;
+      }
+
+      .score-card,
+      .floating-badge{
+        position:static;
+        margin:16px;
+      }
+
+      .hero-right{
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
+      }
+    }
+    .qr-text {
+  text-align: center;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: rgba(255,255,255,0.85);
+}
+
+.qr-img {
+  display: block;
+  margin: 0 auto;
+  width: 140px;
+  border-radius: 12px;
+}
+.qr-box {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  backdrop-filter: none !important;
+}
+
+.qr-box {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+
+  width: 240px;
+  height: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.qr-box img {
+  width: 240px;
+  height: 240px;
+}
+
+.qr-legenda {
+  position: absolute;
+  top: 250px;
+  right: 20px;
+  width: 220px;
+
+  text-align: center;
+  font-size: 0.9rem;
+  color: white;
+}
+.hero-right::before {
+  display: none;
+}
+
+.hero-lines {
+  display: none;
+}
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 26px;
+}
+section {
+  scroll-margin-top: 100px;
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="glass">
+    <div class="brand">World Cup Boston 2026</div>
+    <div class="nav-links">
+      <a href="#copa">Copa</a>
+      <a href="#boston">Boston</a>
+      <a href="#franca">França</a>
+      <a href="#galeria">Imagens</a>
+    </div>
+  </nav>
+
+  <header class="container hero glass">
+    <div class="hero-left">
+      
+      <h1>Copa do Mundo 2026 em Boston</h1>
+      <p>
+        Boston será um dos centros importantes do clima da Copa de 2026, com estrutura moderna,
+        grande movimentação de torcedores e presença da seleção da França na região durante o torneio.
+        Este modelo foi feito com visual escuro, elegante e com espaços próprios para você colocar imagens.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn" href="#copa">Ver sobre a Copa</a>
+        <a class="btn" href="#franca">Ver França em Boston</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="score-card qr-box">
+            <img src="qrcode.png" alt="QR Code">
+            <p class="qr-legenda">Escaneie e veja a linda cidade de Boston </p>
+          </div>
+
+      <div class="hero-stadium"></div>
+      <div class="hero-lines"></div>
+
+  </header>
+
+  <main class="container">
+
+    <section id="copa" class="glass">
+      <div class="section-top">
+        <h2>Sobre a Copa do Mundo 2026</h2>
+        <div class="section-tag">Torneio histórico</div>
+      </div>
+
+      <p class="lead">
+        A Copa do Mundo de 2026 será uma das maiores da história do futebol, reunindo seleções de diferentes partes do mundo em uma competição de enorme alcance internacional. O torneio movimentará cidades, estádios, torcedores e diversos eventos ligados ao esporte, criando um ambiente de grande expectativa e celebração.
+      </p>
+
+      <div class="grid-3">
+        <article class="card glass">
+          <span class="icon">🌍</span>
+          <h3>Dimensão global</h3>
+          <p>
+            A Copa reúne países, culturas e torcidas diferentes, tornando-se um dos eventos esportivos mais acompanhados do planeta.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <span class="icon">🏟️</span>
+          <h3>Grandes estruturas</h3>
+          <p>
+            O torneio exige estádios preparados, organização eficiente e cidades capazes de receber milhares de visitantes.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <span class="icon">🔥</span>
+          <h3>Clima de emoção</h3>
+          <p>
+            Cada edição da Copa cria memórias marcantes com jogos decisivos, rivalidades históricas e muita emoção para os fãs.
+          </p>
+        </article>
+      </div>
+
+      <div class="quote glass">
+        A Copa do Mundo vai muito além dos jogos: ela também movimenta turismo, cultura, economia e o interesse mundial pelo futebol.
+      </div>
+    </section>
+
+    <section id="boston" class="glass">
+      <div class="section-top">
+        <h2>Boston no contexto da Copa</h2>
+        <div class="section-tag">Cidade estratégica</div>
+      </div>
+
+      <p class="lead">
+        Boston se destaca por sua infraestrutura, mobilidade e relevância esportiva. Durante a Copa, a cidade ganha ainda mais importância por servir como referência regional para treinamentos, deslocamentos e presença de torcedores. Isso faz com que Boston esteja diretamente ligada ao ambiente do torneio.
+      </p>
+
+      <div class="grid-2">
+        <div class="info-panel glass" style="padding:22px;">
+          <h3 style="margin-bottom:12px; font-size:1.12rem;">Por que Boston chama atenção?</h3>
+          <p>
+            A cidade combina tradição, organização e estrutura moderna. Em um evento do tamanho da Copa do Mundo, esses fatores contam muito para receber delegações, imprensa e visitantes.
+          </p>
+          <div style="height:16px;"></div>
+          <p>
+            Além disso, a região metropolitana de Boston oferece bons centros esportivos, hotéis, universidades e locais adequados para preparação técnica.
+          </p>
+        </div>
+
+        <div class="image-box glass">
+            <img src="boston.png" alt="Cidade de Boston">
+          </div>
+      </div>
+    </section>
+
+    <section id="franca" class="glass">
+      <div class="section-top">
+        <h2>França em Boston na Copa de 2026</h2>
+        <div class="section-tag">Seleção francesa</div>
+      </div>
+
+      <p class="lead">
+        A seleção da França escolheu a região de Boston como sua base de preparação para a Copa do Mundo de 2026. A Bentley University, em Waltham, foi anunciada como local oficial de treinamento da equipe, reforçando a importância da área metropolitana de Boston no torneio. Isso aumenta a visibilidade da cidade e gera ainda mais interesse dos torcedores. 
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item glass">
+          <div class="year">2026</div>
+          <div>
+            <h3>Base de treinamento na região de Boston</h3>
+            <p>
+              A França ficará ligada à área de Boston durante sua preparação na Copa, utilizando uma estrutura universitária adequada para treinos e rotina esportiva.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item glass">
+          <div class="year">⚽</div>
+          <div>
+            <h3>Mais atenção internacional</h3>
+            <p>
+              Quando uma seleção de grande peso escolhe uma região como base, isso atrai cobertura da imprensa, interesse de fãs e maior movimentação em torno do torneio.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item glass">
+          <div class="year">🇫🇷</div>
+          <div>
+            <h3>Importância esportiva</h3>
+            <p>
+              A presença da França reforça a ideia de que Boston não será apenas um ponto turístico, mas também um espaço relevante para a preparação de equipes durante a competição.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+
+        <div class="image-box glass">
+          <img src="torcedor.png" alt="Seleção Francesa">
+        </div>
+
+        <div class="image-box glass">
+            <img src="treinamento.webp" alt="Seleção Francesa">
+          </div>
+        
+       
+      
+      </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="glass">
+      <div class="section-top">
+        <h2>Galeria</h2>
+        <div class="section-tag">Pronto para personalizar</div>
+      </div>
+    
+
+      <div class="grid-3">
+
+        <div class="image-box glass">
+          <img src="boston1.png" alt="Torcida no estádio">
+        </div>
+      
+        <div class="image-box glass">
+          <img src="boston3.png" alt="Cidade de Boston">
+        </div>
+      
+        <div class="image-box glass">
+          <img src="boston4.png" alt="Seleção Francesa">
+        </div>
+
+        <div class="image-box glass">
+            <img src="antigo.png">
+          </div>
+          <div class="image-box glass">
+            <img src="antigo2.png">
+          </div>
+          <div class="image-box glass">
+            <img src="antigo3.png">
+          </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container glass">
+    ©️ 2026 • Site sobre a Copa do Mundo 2026, Boston e a presença da França na região.
+  </footer>
+
+</body>
+</html>
